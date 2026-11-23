@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use BHA Builder</title>
+<meta name="theme-color" content="#16191c">
+<link rel="icon" href="icon-192.png">
+<style>
+/* Help page for BHA Builder: same look as the app, readable on a phone, works offline. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#15181b);--card:light-dark(#fff,#1f2327);--ink:light-dark(#16191c,#eef0f2);--mute:light-dark(#5d666e,#9aa4ad);--line:light-dark(#d9dde1,#343a40);--acc:#e2541b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px}
+header a{color:var(--acc);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+header b{font-size:18px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,14px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px}
+main{max-width:760px;margin:0 auto;padding:6px max(4vw,14px) 60px}
+h1{font-size:28px;line-height:1.15;margin:18px 0 6px}
+h2{font-size:21px;margin:34px 0 8px;scroll-margin-top:120px}
+p,li{max-width:68ch}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:#fff}
+img.narrow{max-width:360px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:light-dark(#eef0f2,#262b30)}
+td:first-child{font-weight:700;color:var(--acc);width:2.4em;text-align:center}
+code{background:light-dark(#eef0f2,#262b30);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.lead{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><a href="./">‹ Back to BHA Builder</a></header>
+<nav>
+  <a href="#screen">The screen</a><a href="#job">Job details</a><a href="#build">Building</a><a href="#card">Tool cards</a><a href="#presets">Presets</a><a href="#pdf">PDF</a><a href="#read">Reading the PDF</a>
+</nav>
+<main>
+<h1>How to use BHA Builder</h1>
+<p class="lead">BHA Builder adds up the overall length of a tool string and draws it as a one-page PDF you can share. The PDF carries the whole string, so anyone can open it in the app and keep editing. Your tools, presets and remembered sizes are saved on this phone or computer only.</p>
+<p class="lead">The pictures use a 15-tool plug-and-perf test string, 11.49 m overall, with 3 guns (11 shots). Company and location are sample values.</p>
+
+<h2 id="screen">The screen at a glance</h2>
+<p>Build the string on the left; the right side is a live preview of the PDF. On a phone, the same parts stack top to bottom.</p>
+<img src="help/screen.jpg" alt="App screen with numbered callouts 1 to 5" loading="lazy">
+<img src="help/buttons.jpg" alt="Bottom of the tool list with numbered callouts 6 to 8" loading="lazy">
+<table>
+<tr><th>#</th><th>Area</th><th>What it's for</th></tr>
+<tr><td>1</td><td>Totals</td><td>Overall length, max OD and tool count, updated as you type</td></tr>
+<tr><td>2</td><td>Job details</td><td>Company, location, date and BHA description for the PDF header</td></tr>
+<tr><td>3</td><td>Tool string</td><td>One card per tool, top to bottom, with insert bars between them</td></tr>
+<tr><td>4</td><td>Tool width slider</td><td>Makes the drawing narrower or wider; doesn't change any numbers</td></tr>
+<tr><td>5</td><td>PDF preview</td><td>Exactly what the shared or downloaded PDF looks like</td></tr>
+<tr><td>6</td><td>Tool count line</td><td>Running count by tool type, plus total shots</td></tr>
+<tr><td>7</td><td>Add tool</td><td>Adds the picked tool to the bottom of the string</td></tr>
+<tr><td>8</td><td>PDF buttons</td><td>Share PDF, Download PDF, Open saved PDF, Clear string</td></tr>
+</table>
+
+<h2 id="job">Job details</h2>
+<p>Tap <b>Job details</b> to open it, then fill in Company, Location, Date and BHA description. All four print in the PDF header.</p>
+<img class="narrow" src="help/job.jpg" alt="Job details filled in on a phone" loading="lazy">
+<p>The PDF file is named from Company, Location and BHA description, for example <code>Sample Energy Ltd. - 16-21-045-12W5 - Plug &amp; perf, 3 guns, Nuway #20.pdf</code>. Blank fields are skipped; with all three blank the file is <code>BHA.pdf</code>.</p>
+
+<h2 id="build">Building the string</h2>
+<p>List tools from the top of the string down. Tools are flush connected, so the overall length is every length added together.</p>
+<ol>
+<li><b>Add to the bottom:</b> pick a tool in the list under the cards and tap <b>Add tool</b>.</li>
+<li><b>Insert in the middle or at the top:</b> tap a dashed <b>＋ Insert tool here</b> bar, pick the tool, then tap <b>Insert</b>. It lands in that spot, outlined in orange.</li>
+<li><b>Move a tool:</b> use the ↑ and ↓ buttons on its card.</li>
+<li><b>Remove a tool:</b> tap ✕. An <b>Undo</b> shows for a few seconds.</li>
+<li><b>Start over:</b> tap <b>Clear string</b>, then <b>Clear tools</b> (keeps job details) or <b>Clear tools + job details</b>.</li>
+</ol>
+<img class="narrow" src="help/insert.jpg" alt="Inserting a Top Sub between two tools" loading="lazy">
+<p>Repeated tools get a number badge. Weight bars count from the top (#1, #2…). Perforating guns count from the bottom, so the gun nearest the plug is #1.</p>
+
+<h2 id="card">Filling in a tool card</h2>
+<p>Every card needs an OD and a length. Guns and plugs have a few extra boxes.</p>
+<img class="narrow" src="help/gun-card.jpg" alt="Perforating gun card with numbered callouts 1 to 9" loading="lazy">
+<table>
+<tr><th>#</th><th>Field</th><th>What to enter</th></tr>
+<tr><td>1</td><td>Tool name</td><td>Comes from the pick list; you can rename it</td></tr>
+<tr><td>2</td><td>Number badge</td><td>Which repeat this is (guns count from the bottom)</td></tr>
+<tr><td>3</td><td>↑ ↓ ✕</td><td>Move the tool up or down, or remove it</td></tr>
+<tr><td>4</td><td>OD (mm), Length (m)</td><td>Required for every tool</td></tr>
+<tr><td>5</td><td>Shots, Charge (g)</td><td>Guns only, e.g. 4 shot × 21 g. The drawing shows one band per loaded shot</td></tr>
+<tr><td>6</td><td>CCL to top shot (m)</td><td>Guns only: distance from the CCL centre down to that gun's top shot. Plugs have <b>CCL to plug CE (m)</b> instead</td></tr>
+<tr><td>7</td><td>Preset</td><td>Swap this card to another tool type or saved preset</td></tr>
+<tr><td>8</td><td>Drawing</td><td>The shape used on the PDF; usually leave as is</td></tr>
+<tr><td>9</td><td>Save as preset</td><td>Keep this tool's sizes as a ★ preset</td></tr>
+</table>
+<p>If a CCL offset would put the top shot or CE outside that gun or plug, the card shows an orange warning; check the number or the tool lengths. An offset above the CCL is a negative number.</p>
+
+<h2 id="presets">Presets and remembered sizes</h2>
+<ul>
+<li><b>Remembered sizes:</b> the last OD and length typed for each tool name (plus shots and grams for guns) fill in the next time you add that tool, even after clearing the string. You can always type over them.</li>
+<li><b>Saved presets (★):</b> tap <b>Save as preset</b> on a card. Guns save one preset per shot setup, like <i>Perforating Gun – 4 shot × 21 g</i>.</li>
+<li><b>To delete either:</b> open <b>Saved presets and remembered sizes</b> under the tool list and tap <b>Remove</b>. Tools already in the string don't change.</li>
+</ul>
+<img class="narrow" src="help/presets.jpg" alt="Saved presets and remembered sizes list" loading="lazy">
+<p>CCL offsets are never remembered, because they change with every string.</p>
+
+<h2 id="pdf">Preview, width and the PDF</h2>
+<ul>
+<li><b>Tool width slider:</b> drag toward Narrow or Wide until the string looks right. The readout shows how much wider than true scale the tools are drawn. Lengths are always to scale.</li>
+<li><b>Share PDF:</b> opens the phone's share menu (Mail, Messages, Teams…).</li>
+<li><b>Download PDF:</b> saves the file to your phone or computer.</li>
+<li><b>Open saved PDF:</b> loads a PDF made by this app back in, with every tool, size, offset and job detail, ready to change. Works on PDFs that were emailed or texted, not on printed-and-scanned copies.</li>
+</ul>
+<p>Typical hand-off: build it on your phone, share the PDF, then open it on the PC with <b>Open saved PDF</b> if something needs changing.</p>
+
+<h2 id="read">Reading the PDF</h2>
+<img src="help/pdf.jpg" alt="PDF page for the test string with lettered callouts A to F" loading="lazy">
+<table>
+<tr><th></th><th>Part</th><th>What it shows</th></tr>
+<tr><td>A</td><td>Header</td><td>Logo, job details, overall length, tool and shot counts, max OD</td></tr>
+<tr><td>B</td><td>Depth from top</td><td>Running depth at every joint; the last one (orange) is the overall length</td></tr>
+<tr><td>C</td><td>Drawing</td><td>Each tool to scale lengthwise; diameters widened by the slider amount</td></tr>
+<tr><td>D</td><td>Labels</td><td>Tool number, name, OD, length, and shots × grams for guns</td></tr>
+<tr><td>E</td><td>CCL offset tags</td><td>CCL to top shot for each gun, CCL to CE for the plug, as entered</td></tr>
+<tr><td>F</td><td>Footer</td><td>Scale note; gun bands show loaded shots only, not blank scallops</td></tr>
+</table>
+</main>
+</body>
+</html>
