@@ -370,7 +370,7 @@ function pageSVG(){
     const want=T.map((t,i)=>ys[i]+hs[i]/2);const lp=declutter(want,sz,top,bot);
     const lx=cx+maxW/2+60;
     /* one offset column, just right of the widest gun / plug label */
-    const dimsOf=t=>`Ø ${num(t.od)?Math.round(num(t.od)*10)/10:'—'} mm · ${num(t.len)?fm(num(t.len)):'—'} m${gunTxt(t)?' · '+gunTxt(t):''}`;
+    const dimsOf=t=>`Ø ${num(t.od)?num(t.od).toFixed(2):'—'} mm · ${num(t.len)?fm(num(t.len)):'—'} m${gunTxt(t)?' · '+gunTxt(t):''}`;
     /* offset tags sit in one column a little right of the widest gun / plug label */
     const bw=fs*7.4,offX=Math.min(W-M-bw,lx+14+Math.max(0,...T.map((t,i)=>has3[i]?Math.max(`${i+1}. ${t.name}${D[i]?' '+D[i]:''}`.length*fs*.6,dimsOf(t).length*fs*.92*.5):0)));
     const WS=T.map(t=>num(t.od)?Math.max(4,num(t.od)*pxmm):0);
