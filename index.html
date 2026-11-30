@@ -238,7 +238,7 @@ function renderList(){
 }
 function totals(){
   const len=S.tools.reduce((a,t)=>a+num(t.len),0),od=S.tools.reduce((a,t)=>Math.max(a,num(t.od)),0);
-  $('tLen').textContent=fm(len)+' m';$('tOd').textContent=Math.round(od)+' mm';$('tN').textContent=S.tools.length;
+  $('tLen').textContent=fm(len)+' m';$('tOd').textContent=od.toFixed(2)+' mm';$('tN').textContent=S.tools.length;
   return {len,od};
 }
 /* remember sizes only when someone types them (or loads a PDF), so a removed entry stays removed */
@@ -349,7 +349,7 @@ function pageSVG(){
   const cut=(v,n)=>{v=String(v||'—');return v.length>n?v.slice(0,n-1)+'…':v},JF=(k,v,n)=>`${k}: <tspan fill="#16191c" font-weight="700">${esc(cut(v,n))}</tspan>`;
   s+=`<text x="${M+68}" y="52" font-size="11" fill="#5d666e">${JF('Company',j.company,30)}<tspan dx="12">·</tspan><tspan dx="12">${JF('Location',j.loc,30)}</tspan><tspan dx="12">·</tspan><tspan dx="12">${JF('Date',j.date,12)}</tspan></text>
   <text x="${M}" y="76" font-size="11" fill="#5d666e">${JF('BHA',j.desc,85)}</text>
-  <text x="${W-M}" y="76" font-size="11" fill="#5d666e" text-anchor="end"><tspan fill="#16191c" font-weight="700">${T.length}</tspan> tools${totalShots()?`  ·  <tspan fill="#16191c" font-weight="700">${totalShots()}</tspan> shots`:''}  ·  Max OD <tspan fill="#16191c" font-weight="700">${Math.round(maxOD)} mm</tspan></text>
+  <text x="${W-M}" y="76" font-size="11" fill="#5d666e" text-anchor="end"><tspan fill="#16191c" font-weight="700">${T.length}</tspan> tools${totalShots()?`  ·  <tspan fill="#16191c" font-weight="700">${totalShots()}</tspan> shots`:''}  ·  Max OD <tspan fill="#16191c" font-weight="700">${maxOD.toFixed(2)} mm</tspan></text>
   <line x1="${M}" y1="86" x2="${W-M}" y2="86" stroke="#16191c" stroke-width="1.2"/>`;
   const top=116,bot=H-62,avail=bot-top;let note='Schematic drawing. Totals use the entered lengths.';const D=dups();
   if(!T.length){s+=`<text x="${W/2}" y="${top+avail/2}" font-size="16" fill="#9aa3aa" text-anchor="middle">Add tools to build the assembly</text>`}
