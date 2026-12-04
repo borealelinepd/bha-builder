@@ -1,5 +1,5 @@
 // Offline support. Change CACHE's version number whenever you update a file so phones pick up the new one.
-const CACHE='bha-v6',CORE=['./','index.html','help.html','manifest.webmanifest','icon-192.png','icon-512.png',
+const CACHE='bha-v7',CORE=['./','index.html','help.html','manifest.webmanifest','icon-192.png','icon-512.png',
   'help/screen.jpg','help/buttons.jpg','help/job.jpg','help/insert.jpg','help/gun-card.jpg','help/presets.jpg','help/pdf.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

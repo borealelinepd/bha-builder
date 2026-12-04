@@ -298,19 +298,20 @@ const OUT='#2b3136';
 /* Innovative BRT released fishneck (Innovative Completion Systems fishing spec, converted from inches): [from mm, to mm, Ø mm] */
 const BRTF=[[0,50.8,44.45],[50.8,87.32,38.1],[87.32,119.91,44.45],[119.91,187,69.85],[187,216.66,51.6],[216.66,358.9,69.85]],BRTF_L=358.9,BRTF_OD=69.85;
 function brtDetail(bx,by,bw,bh){
-  const k=Math.min((bh-92)/BRTF_L,62/BRTF_OD),cxd=bx+70,half=BRTF_OD*k/2,y0=by+42;let g='';
-  g+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="#f6f7f8" stroke="#c9ced3"/>
-  <text x="${bx+10}" y="${by+16}" font-size="11" font-weight="700" fill="#16191c">Fishneck detail</text>
-  <text x="${bx+10}" y="${by+29}" font-size="8" fill="#5d666e">Innovative BRT, released · mm from top</text>`;
-  BRTF.forEach(([a,b,d])=>{g+=`<rect x="${cxd-d*k/2}" y="${y0+a*k}" width="${d*k}" height="${(b-a)*k}" fill="url(#st)" stroke="#2b3136" stroke-width=".7"/>`});
-  [[0,50.8,'Ø44.45'],[50.8,87.32,'Ø38.10'],[119.91,187,'Ø69.85'],[216.66,358.9,'Ø69.85']].forEach(([a,b,t])=>{const yy=y0+(a+b)/2*k;
-    g+=`<text x="${cxd-half-7}" y="${yy+3}" font-size="8" fill="#16191c" text-anchor="end">${t}</text>`});
+  const f=Math.min(1.35,Math.max(1,bw/200)),lw=58*f,rw=62*f,k=Math.min((bh-(80+40*f))/BRTF_L,(bw-lw-rw-20)/BRTF_OD),half=BRTF_OD*k/2,cxd=bx+12+lw+half,y0=by+44*f;
+  const drawH=BRTF_L*k,boxH=y0-by+drawH+18+36*f;let g='';
+  g+=`<rect x="${bx}" y="${by}" width="${bw}" height="${boxH}" rx="7" fill="#f6f7f8" stroke="#c9ced3"/>
+  <text x="${bx+12}" y="${by+19*f}" font-size="${13*f}" font-weight="700" fill="#16191c">Fishneck detail</text>
+  <text x="${bx+12}" y="${by+33*f}" font-size="${8.5*f}" fill="#5d666e">Released Innovative BRT · mm from top</text>`;
+  BRTF.forEach(([a,b,d])=>{g+=`<rect x="${cxd-d*k/2}" y="${y0+a*k}" width="${d*k}" height="${(b-a)*k}" fill="url(#st)" stroke="#2b3136" stroke-width=".8"/>`});
+  [[0,50.8,'Ø44.45'],[50.8,87.32,'Ø38.10'],[87.32,119.91,'Ø44.45'],[119.91,187,'Ø69.85'],[216.66,358.9,'Ø69.85']].forEach(([a,b,t])=>{const yy=y0+(a+b)/2*k;
+    g+=`<text x="${cxd-half-8}" y="${yy+3*f}" font-size="${9*f}" fill="#16191c" text-anchor="end">${t}</text>`});
   [0,50.8,87.32,119.91,216.66,358.9].forEach(d=>{const yy=y0+d*k;
-    g+=`<line x1="${cxd+half+3}" y1="${yy}" x2="${cxd+half+10}" y2="${yy}" stroke="#5d666e" stroke-width=".7"/><text x="${cxd+half+13}" y="${yy+3}" font-size="8" fill="#16191c">${d.toFixed(2)}</text>`});
-  const ny=y0+BRTF_L*k+16;
-  g+=`<text x="${bx+10}" y="${ny}" font-size="7.5" fill="#4a535a">Fish with a 1¾" Otis JDS pulling tool</text>
-  <text x="${bx+10}" y="${ny+11}" font-size="7.5" fill="#4a535a">(must be JDS, not JDC). Assist ring spins</text>
-  <text x="${bx+10}" y="${ny+22}" font-size="7.5" fill="#4a535a">and slides down onto the Ø69.85 OD.</text>`;
+    g+=`<line x1="${cxd+half+3}" y1="${yy}" x2="${cxd+half+12}" y2="${yy}" stroke="#5d666e" stroke-width=".8"/><text x="${cxd+half+15}" y="${yy+3*f}" font-size="${9*f}" fill="#16191c">${d.toFixed(2)}</text>`});
+  const ny=y0+drawH+18*f;
+  g+=`<text x="${bx+12}" y="${ny}" font-size="${8*f}" fill="#4a535a">Fish with a 1¾" Otis JDS pulling tool</text>
+  <text x="${bx+12}" y="${ny+11*f}" font-size="${8*f}" fill="#4a535a">(must be JDS, not JDC). Assist ring spins</text>
+  <text x="${bx+12}" y="${ny+22*f}" font-size="${8*f}" fill="#4a535a">and slides down onto the Ø69.85 OD.</text>`;
   return g;
 }
 function shape(type,x,y,w,h,nw,tool){
@@ -388,7 +389,7 @@ function pageSVG(){
     let y=top;const ys=hs.map(h=>{const v=y;y+=h;return v});
     s+=`<text x="${cx}" y="${top-10}" font-size="11" fill="#5d666e" text-anchor="middle">TOP</text>`;
     // labels
-    const O=offsets().slice(Math.max(0,fi)),has3=O.map(o=>!!(o&&o.val!=null));
+    const O=fishing?T.map(()=>null):offsets(),has3=O.map(o=>!!(o&&o.val!=null));
     const units=has3.map(()=>2.4),two=n*30<=avail;
     let fs=two?Math.min(12.5,avail/units.reduce((a,b)=>a+b,0)):Math.min(12,avail/(n*1.2));fs=Math.max(6,fs);
     const sz=two?units.map(u=>u*fs):T.map(()=>fs*1.25);
@@ -410,12 +411,9 @@ function pageSVG(){
         <text x="${ox+fs*.75}" y="${yl-fs*.02}" font-size="${fs*.78}" fill="#6b5a52">CCL to ${o.kind}</text><text x="${ox+fs*.75}" y="${yl+fs*1.2}" font-size="${fs*1.02}" font-weight="700" fill="#c9440f">${fm(o.val)} m</text>`})():''}`;
       else s+=`<text x="${lx}" y="${yl}" font-size="${fs}" fill="#16191c"><tspan font-weight="700">${i+1}. ${nm}</tspan>  ${dims}${offTxt?`  <tspan fill="#e2541b" font-weight="700">· ${offTxt}</tspan>`:''}</text>`});
     /* fishneck detail in the right-hand column, above the offset tags */
-    if(fishing){const bwD=196,bx=W-M-bwD,need=300,minH=210;
-      /* put it at the top of the right-hand column if it fits above the first offset tag, else in the biggest gap between tags */
-      const tags=T.map((t,i)=>{if(!has3[i])return null;const yl=two?lp[i]-sz[i]/2+fs*.95:lp[i]+fs*.35;return [yl-fs*1.1,yl+fs*1.6]}).filter(Boolean);
-      const gaps=[];let prev=top;tags.forEach(([a,b])=>{gaps.push([prev,a-10]);prev=b+10});gaps.push([prev,bot]);
-      let g=gaps[0][1]-gaps[0][0]>=need?gaps[0]:gaps.reduce((m,x)=>x[1]-x[0]>m[1]-m[0]?x:m,gaps[0]);
-      const bh=Math.max(minH,Math.min(330,g[1]-g[0]));s+=brtDetail(bx,g[0],bwD,bh)}
+    /* fishneck detail: large, at the top of the right-hand column, clear of the tool labels */
+    if(fishing){const right=lx+Math.max(...T.map((t,i)=>Math.max(`${i+1}. ${t.name}${D[i]?' '+D[i]:''}`.length*fs*.6,dimsOf(t).length*fs*.92*.47)));
+      const bx=Math.max(right+14,W-M-290),bwD=Math.max(200,W-M-bx);s+=brtDetail(Math.min(bx,W-M-200),top,bwD,Math.min(600,avail))}
     // joint depths on left
     const dfs=Math.max(6,Math.min(11,fs));let cum=0,last=-99;const marks=[[top,0]];T.forEach((t,i)=>{cum+=num(t.len);marks.push([ys[i]+hs[i],cum])});
     const dx=cx-maxW/2-14;
