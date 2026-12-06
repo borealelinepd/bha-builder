@@ -46,20 +46,21 @@ code{background:light-dark(#eef0f2,#262b30);padding:1px 5px;border-radius:4px;ov
 <img src="help/buttons.jpg" alt="Bottom of the tool list with numbered callouts 6 to 8" loading="lazy">
 <table>
 <tr><th>#</th><th>Area</th><th>What it's for</th></tr>
-<tr><td>1</td><td>Totals</td><td>Overall length, max OD and tool count, updated as you type</td></tr>
-<tr><td>2</td><td>Job details</td><td>Company, location, date and BHA description for the PDF header</td></tr>
-<tr><td>3</td><td>Tool string</td><td>One card per tool, top to bottom, with insert bars between them</td></tr>
-<tr><td>4</td><td>Tool width slider</td><td>Makes the drawing narrower or wider; doesn't change any numbers</td></tr>
+<tr><td>1</td><td>Totals</td><td>Overall length, max OD and tool count, updated as you type. With a fishneck in the string it shows <b>Fish length (in hole)</b> instead</td></tr>
+<tr><td>2</td><td>Clear string</td><td>Removes every tool to start a new string (you pick what to keep, and can undo)</td></tr>
+<tr><td>3</td><td>Job details</td><td>Company, location, date and BHA description for the PDF header</td></tr>
+<tr><td>4</td><td>Tool string</td><td>One card per tool, top to bottom, with insert bars between them</td></tr>
 <tr><td>5</td><td>PDF preview</td><td>Exactly what the shared or downloaded PDF looks like</td></tr>
 <tr><td>6</td><td>Tool count line</td><td>Running count by tool type, plus total shots</td></tr>
 <tr><td>7</td><td>Add tool</td><td>Adds the picked tool to the bottom of the string</td></tr>
-<tr><td>8</td><td>PDF buttons</td><td>Share PDF, Download PDF, Open saved PDF, Clear string</td></tr>
+<tr><td>8</td><td>PDF buttons</td><td>Share PDF, Download PDF, Open saved PDF</td></tr>
 </table>
 
 <h2 id="job">Job details</h2>
 <p>Tap <b>Job details</b> to open it, then fill in Company, Location, Date and BHA description. All four print in the PDF header.</p>
 <img class="narrow" src="help/job.jpg" alt="Job details filled in on a phone" loading="lazy">
-<p>The PDF file is named from Company, Location and BHA description, for example <code>Sample Energy Ltd. - 16-21-045-12W5 - Plug &amp; perf, 3 guns, Nuway #20.pdf</code>. Blank fields are skipped; with all three blank the file is <code>BHA.pdf</code>.</p>
+<p><b>BHA description fills itself in</b> from the string: the number of weight bars (any tool with "weight bar" in its name), the perforating guns with their shots from the bottom gun up, then the plug's name. The sample string gives <code>2 WB, 3 guns (3,4,4 shots), Frac Plug</code>. Type over it to use your own wording. Clear the box to go back to automatic. With a fishneck in the string it only counts the tools in the hole.</p>
+<p>The PDF file is named from Company, Location and BHA description, for example <code>Sample Energy Ltd. - 16-21-045-12W5 - 2 WB, 3 guns (3,4,4 shots), Frac Plug.pdf</code>. Blank fields are skipped; with all three blank the file is <code>BHA.pdf</code>.</p>
 
 <h2 id="build">Building the string</h2>
 <p>List tools from the top of the string down. Tools are flush connected, so the overall length is every length added together.</p>
@@ -68,13 +69,14 @@ code{background:light-dark(#eef0f2,#262b30);padding:1px 5px;border-radius:4px;ov
 <li><b>Insert in the middle or at the top:</b> tap a dashed <b>＋ Insert tool here</b> bar, pick the tool, then tap <b>Insert</b>. It lands in that spot, outlined in orange.</li>
 <li><b>Move a tool:</b> use the ↑ and ↓ buttons on its card.</li>
 <li><b>Remove a tool:</b> tap ✕. An <b>Undo</b> shows for a few seconds.</li>
-<li><b>Start over:</b> tap <b>Clear string</b>, then <b>Clear tools</b> (keeps job details) or <b>Clear tools + job details</b>.</li>
+<li><b>Start over:</b> tap <b>Clear string</b> at the top of the page, then <b>Clear tools</b> (keeps job details) or <b>Clear tools + job details</b>.</li>
+<li><b>Long string:</b> once you scroll down, a round <b>↑</b> button appears at the bottom right. Tap it to jump back to the top.</li>
 </ol>
 <img class="narrow" src="help/insert.jpg" alt="Inserting a Top Sub between two tools" loading="lazy">
 <p>Repeated tools get a number badge. Weight bars count from the top (#1, #2…). Perforating guns count from the bottom, so the gun nearest the plug is #1.</p>
 
 <h2 id="card">Filling in a tool card</h2>
-<p>Every card needs an OD and a length. Guns and plugs have a few extra boxes.</p>
+<p>Every card needs an OD and a length. They print on the PDF to two decimals (for example <code>Ø 86.00 mm · 1.20 m</code>), but you can type as many or as few digits as you like. Guns and plugs have a few extra boxes.</p>
 <img class="narrow" src="help/gun-card.jpg" alt="Perforating gun card with numbered callouts 1 to 9" loading="lazy">
 <table>
 <tr><th>#</th><th>Field</th><th>What to enter</th></tr>
@@ -99,9 +101,9 @@ code{background:light-dark(#eef0f2,#262b30);padding:1px 5px;border-radius:4px;ov
 <img class="narrow" src="help/presets.jpg" alt="Saved presets and remembered sizes list" loading="lazy">
 <p>CCL offsets are never remembered, because they change with every string.</p>
 
-<h2 id="pdf">Preview, width and the PDF</h2>
+<h2 id="pdf">Preview and the PDF</h2>
 <ul>
-<li><b>Tool width slider:</b> drag toward Narrow or Wide until the string looks right. The readout shows how much wider than true scale the tools are drawn. Lengths are always to scale.</li>
+<li><b>Scale:</b> lengths are always to scale. Diameters are drawn at 6× true scale so the tools stay readable. A very short string (a few metres or less) is drawn a little narrower so it still fits, and the footer of the PDF states the scale used.</li>
 <li><b>Share PDF:</b> opens the phone's share menu (Mail, Messages, Teams…).</li>
 <li><b>Download PDF:</b> saves the file to your phone or computer.</li>
 <li><b>Open saved PDF:</b> loads a PDF made by this app back in, with every tool, size, offset and job detail, ready to change. Works on PDFs that were emailed or texted, not on printed-and-scanned copies.</li>
@@ -114,14 +116,22 @@ code{background:light-dark(#eef0f2,#262b30);padding:1px 5px;border-radius:4px;ov
 <li><b>Innovative BRT:</b> the full tool, Ø 69.85 mm × 0.7265 m. Use it in a normal string.</li>
 <li><b>Innovative BRT Fishneck:</b> the part left in the hole after release, Ø 69.85 mm × 0.3589 m.</li>
 </ul>
-<p>Put the <b>Fishneck</b> where the BRT was. Everything above it is treated as out of the hole: those cards dim, and the PDF becomes a <b>Fishing diagram</b> showing only the fish, with depths from the top of the fish. CCL offsets are left off, and the <b>Fishneck detail</b> from the Innovative fishing spec, with diameters in mm and lengths in m, prints at the top right. Swap back to <b>Innovative BRT</b> to get the full string again.</p>
+<p>Put the <b>Fishneck</b> where the BRT was. Everything above it is treated as out of the hole: those cards dim, and a blue note in the list marks the cut-off. The total at the top changes to <b>Fish length (in hole)</b>, and the tool count, shots and max OD count only the tools in the hole.</p>
+<p>The PDF becomes a <b>Fishing diagram</b> showing only the fish, with depths from the top of the fish. CCL offsets are left off the PDF, and the <b>Fishneck detail</b> from the Innovative fishing spec prints at the top right, with diameters in mm and lengths in m to two decimals. Swap back to <b>Innovative BRT</b> to get the full string again.</p>
+<img src="help/fishing.jpg" alt="Fishing diagram with numbered callouts 1 to 3" loading="lazy">
+<table>
+<tr><th>#</th><th>Part</th><th>What it shows</th></tr>
+<tr><td>1</td><td>Header</td><td>Titled <b>Fishing diagram</b>, with the fish length in the hole</td></tr>
+<tr><td>2</td><td>Depth from top of fish</td><td>Depths start at the top of the fishneck</td></tr>
+<tr><td>3</td><td>Fishneck detail</td><td>The Innovative fishing spec drawing, converted to metric</td></tr>
+</table>
 <h2 id="read">Reading the PDF</h2>
 <img src="help/pdf.jpg" alt="PDF page for the test string with lettered callouts A to F" loading="lazy">
 <table>
 <tr><th></th><th>Part</th><th>What it shows</th></tr>
 <tr><td>A</td><td>Header</td><td>Logo, job details, overall length, tool and shot counts, max OD</td></tr>
 <tr><td>B</td><td>Depth from top</td><td>Running depth at every joint; the last one (orange) is the overall length</td></tr>
-<tr><td>C</td><td>Drawing</td><td>Each tool to scale lengthwise; diameters widened by the slider amount</td></tr>
+<tr><td>C</td><td>Drawing</td><td>Each tool to scale lengthwise; diameters at 6× true scale</td></tr>
 <tr><td>D</td><td>Labels</td><td>Tool number, name, OD, length, and shots × grams for guns</td></tr>
 <tr><td>E</td><td>CCL offset tags</td><td>CCL to top shot for each gun, CCL to CE for the plug, as entered</td></tr>
 <tr><td>F</td><td>Footer</td><td>Scale note; gun bands show loaded shots only, not blank scallops</td></tr>

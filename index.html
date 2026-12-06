@@ -62,10 +62,8 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 @media(max-width:900px){.sheetwrap{position:static}}
 .sheet{background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.15),0 8px 30px rgba(0,0,0,.12);aspect-ratio:816/1056;overflow:hidden}
 .sheet svg{display:block;width:100%;height:100%}
-.wslide{display:flex;align-items:center;gap:10px;margin:-6px 0 8px;flex-wrap:wrap}
-.wslide label{color:var(--ink);font-weight:600;font-size:15px}.wslide .ends{font-size:13px;color:var(--mute)}
-.wslide input{flex:1;min-width:140px;min-height:44px;padding:0;border:0;background:none;accent-color:var(--acc)}
-.wslide output{font-size:13px;color:var(--mute);min-width:9em}
+.toprow{display:flex;justify-content:flex-end;margin:0 0 12px}
+#topBtn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-size:22px;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.3);display:none;z-index:6}
 .pl{display:grid;gap:6px;margin:0 0 14px}.pl h3{font:600 15px Barlow,sans-serif;margin:6px 0 2px}
 .pr{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
 .pr span{font-size:15px}.pr small{color:var(--mute);display:block;font-size:13px}.pr button{min-height:40px;font-size:14px}
@@ -94,6 +92,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 </header>
 <main>
   <section>
+    <div class="toprow"><button id="clearBtn">Clear string</button></div>
     <div class="panel">
       <details id="jobBox">
         <summary>Job details (printed on the PDF)</summary>
@@ -101,7 +100,8 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
           <div><label for="jCompany">Company</label><input id="jCompany" data-j="company"></div>
           <div><label for="jLoc">Location</label><input id="jLoc" data-j="loc"></div>
           <div><label for="jDate">Date</label><input id="jDate" type="date" data-j="date"></div>
-          <div class="wide"><label for="jDesc">BHA description</label><input id="jDesc" data-j="desc" placeholder="e.g. Plug and perf, 3 guns, Nuway #20"></div>
+          <div class="wide"><label for="jDesc">BHA description</label><input id="jDesc" data-j="desc" placeholder="Fills in from the string"></div>
+          <p class="note wide" style="margin:0">Fills in from the string: weight bars, gun shots (bottom gun first) and the plug. Type to change it, or clear it to go back to automatic.</p>
         </div>
       </details>
     </div>
@@ -118,7 +118,6 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
         <button class="pri" id="shareBtn">Share PDF</button>
         <button id="pdfBtn">Download PDF</button>
         <button id="openBtn">Open saved PDF</button>
-        <button id="clearBtn">Clear string</button>
         <input type="file" id="openFile" accept=".pdf,application/pdf" hidden>
       </div>
       <p class="note" id="pdfMsg"></p>
@@ -132,11 +131,11 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     </div>
   </section>
   <section class="sheetwrap">
-    <div class="wslide"><label for="wScale">Tool width</label><span class="ends">Narrow</span><input type="range" id="wScale" min="0.3" max="2.5" step="0.05" value="1"><span class="ends">Wide</span><output id="wOut"></output></div>
-    <div class="sheet" id="sheet" aria-label="One-page PDF preview"></div>
+        <div class="sheet" id="sheet" aria-label="One-page PDF preview"></div>
     <p class="note">Live preview of the PDF page. Long strings shrink to fit one page.</p>
   </section>
 </main>
+<button id="topBtn" aria-label="Back to top" title="Back to top">↑</button>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="undoBtn">Undo</button></div>
 <div class="dlg" id="dlg"><div><h2>Clear the string?</h2><p class="note">Removes every tool. The sizes you entered are remembered and fill in next time you add that tool, and you can still change them.</p><div class="acts"><button class="pri" id="dlgYes">Clear tools</button><button id="dlgAll">Clear tools + job details</button><button id="dlgNo">Cancel</button></div></div></div>
 
@@ -181,7 +180,7 @@ function updateOffsets(){const O=offsets();document.querySelectorAll('#list .too
   el.textContent=O[i].warn;el.style.display=O[i].warn?'':'none'})}
 if(!S||!Array.isArray(S.tools))S={job:{date:today},mine:[],tools:[]};
 if(S.sample){S.tools=[];delete S.sample}
-S.tools.forEach(t=>{t.id=uid++;if(t.preset==='Cable Head Crossover'&&t.type==='sub')t.type='weight'});S.mine=S.mine||[];S.job=S.job||{};if(S.job.well&&!S.job.loc)S.job.loc=S.job.well;S.last=S.last||{};
+S.tools.forEach(t=>{t.id=uid++;if(t.preset==='Cable Head Crossover'&&t.type==='sub')t.type='weight'});S.mine=S.mine||[];S.job=S.job||{};if(S.job.well&&!S.job.loc)S.job.loc=S.job.well;S.last=S.last||{};if(S.job.descEdited===undefined)S.job.descEdited=!!String(S.job.desc||'').trim();
 const presets=()=>{const m=new Map();DEF.forEach(p=>m.set(p.name,p));S.mine.forEach(p=>m.set(p.name,p));return [...m.values()]};
 const findP=n=>presets().find(p=>p.name===n);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -204,6 +203,14 @@ function status(t){const p=findP(t.preset);
 function updateBadges(){const d=dups();document.querySelectorAll('#list .tool').forEach((li,i)=>{const b=li.querySelector('.dup');if(b){b.textContent=d[i];b.style.display=d[i]?'':'none'}});
   $('counts').textContent=S.tools.length?'In the string: '+countText()+(totalShots()?`  ·  ${totalShots()} shots total`:''):''}
 
+/* default BHA description: weight bars, guns with their shot counts (bottom gun first), plug name; typing in the box takes over */
+function autoDesc(){const L=inHole(),p=[];
+  const wb=L.filter(t=>/weight bar/i.test(t.name||'')).length;if(wb)p.push(wb+' WB');
+  const g=L.filter(t=>t.type==='gun').reverse();
+  if(g.length){const s=g.map(t=>shotsOf(t)||'?');p.push(`${g.length} gun${g.length>1?'s':''} (${s.join(',')} shot${g.length===1&&s[0]===1?'':'s'})`)}
+  const pl=[...new Set(L.filter(t=>t.type==='plug').map(t=>String(t.name||'').trim()).filter(Boolean))];if(pl.length)p.push(pl.join(', '));
+  return p.join(', ')}
+function syncDesc(){if(S.job.descEdited)return;S.job.desc=autoDesc();const i=$('jDesc');if(i&&document.activeElement!==i)i.value=S.job.desc}
 /* ---------- editor ---------- */
 const optList=(sel)=>presets().map(p=>`<option ${p.name===sel?'selected':''} value="${esc(p.name)}">${esc(p.name)}${S.mine.some(m=>m.name===p.name)?' ★':''}</option>`).join('');
 function renderPresets(){
@@ -249,8 +256,7 @@ function totals(){
 }
 /* remember sizes only when someone types them (or loads a PDF), so a removed entry stays removed */
 function remember(list=S.tools){list.forEach(t=>{if(num(t.od)&&num(t.len)&&lk(t.name)){const e={od:num(t.od),len:num(t.len)};if(t.type==='gun'){if(shotsOf(t))e.shots=shotsOf(t);if(num(t.g))e.g=num(t.g)}S.last[lk(t.name)]=e}})}
-let exag=0;
-function refresh(full){if(full)renderList();else updateBadges();updateOffsets();totals();exag=0;$('sheet').innerHTML=pageSVG();$('wOut').textContent=exag?`${exag}× true width`:'';save();prebuild()}
+function refresh(full){if(full)renderList();else updateBadges();updateOffsets();syncDesc();totals();$('sheet').innerHTML=pageSVG();save();prebuild()}
 
 $('list').addEventListener('input',e=>{
   const li=e.target.closest('.tool');if(!li)return;const t=S.tools.find(x=>x.id==li.dataset.id);const f=e.target.dataset.f;
@@ -260,6 +266,8 @@ $('list').addEventListener('input',e=>{
     if(f==='name')updateBadges();
     refresh(f==='type')}
 });
+const topB=$('topBtn');addEventListener('scroll',()=>{topB.style.display=scrollY>500?'block':'none'},{passive:true});
+topB.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 let undo=null,tt=0;
 function toast(msg,canUndo){$('toastTxt').textContent=msg;$('undoBtn').style.display=canUndo?'':'none';$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>{$('toast').style.display='none';undo=null},5000)}
 $('list').addEventListener('click',e=>{
@@ -290,8 +298,7 @@ $('dlgNo').onclick=()=>{$('dlg').style.display='none'};
 const syncJob=()=>document.querySelectorAll('[data-j]').forEach(inp=>{inp.value=S.job[inp.dataset.j]||''});
 function clearAll(job){const oldT=S.tools,oldJ=S.job;S.tools=[];if(job)S.job={date:today};undo=()=>{S.tools=oldT;S.job=oldJ;syncJob()};syncJob();$('dlg').style.display='none';refresh(true);toast(job?'Tools and job details cleared':'String cleared',true)}
 $('dlgYes').onclick=()=>clearAll(false);$('dlgAll').onclick=()=>clearAll(true);
-$('wScale').value=S.wscale||1;$('wScale').addEventListener('input',e=>{S.wscale=+e.target.value;refresh(false)});
-document.querySelectorAll('[data-j]').forEach(inp=>{inp.value=S.job[inp.dataset.j]||'';inp.addEventListener('input',()=>{S.job[inp.dataset.j]=inp.value;refresh(false)})});
+document.querySelectorAll('[data-j]').forEach(inp=>{inp.value=S.job[inp.dataset.j]||'';inp.addEventListener('input',()=>{const k=inp.dataset.j;S.job[k]=inp.value;if(k==='desc')S.job.descEdited=inp.value.trim()!=='';refresh(false)});if(inp.dataset.j==='desc')inp.addEventListener('blur',()=>{if(!S.job.descEdited)inp.value=S.job.desc||''})});
 
 /* ---------- drawing ---------- */
 const OUT='#2b3136';
@@ -303,9 +310,9 @@ function brtDetail(bx,by,bw,bh){
   let iw=bw-16,ih=iw/BRTF_AR;if(ih>bh-46){ih=bh-46;iw=ih*BRTF_AR}
   const boxH=ih+46;
   return `<rect x="${bx}" y="${by}" width="${bw}" height="${boxH}" rx="7" fill="#fff" stroke="#c9ced3"/>
-  <text x="${bx+10}" y="${by+17}" font-size="12" font-weight="700" fill="#16191c">Fishneck detail · Innovative BRT (Ø mm, length m)</text>
+  <text x="${bx+10}" y="${by+17}" font-size="${Math.min(12,(bw-20)/(49*.6)).toFixed(1)}" font-weight="700" fill="#16191c">Fishneck detail · Innovative BRT (Ø mm, length m)</text>
   <image href="${BRTF_IMG}" x="${bx+(bw-iw)/2}" y="${by+26}" width="${iw}" height="${ih}"/>
-  <text x="${bx+10}" y="${by+boxH-7}" font-size="7.5" fill="#5d666e">From the Innovative Completion Systems fishing spec, converted to metric.</text>`;
+  <text x="${bx+10}" y="${by+boxH-7}" font-size="${Math.min(7.5,(bw-20)/(72*.5)).toFixed(1)}" fill="#5d666e">From the Innovative Completion Systems fishing spec, converted to metric.</text>`;
 }
 function shape(type,x,y,w,h,nw,tool){
   const r=(X,Y,W,H,f='url(#st)')=>H>0?`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="${f}" stroke="${OUT}" stroke-width=".8"/>`:'';
@@ -374,10 +381,12 @@ function pageSVG(){
   if(!T.length){s+=`<text x="${W/2}" y="${top+avail/2}" font-size="16" fill="#9aa3aa" text-anchor="middle">Add tools to build the assembly</text>`}
   else{
     /* lengths to true scale; diameters at one fixed scale (same for every tool) */
-    const n=T.length,cx=fishing?190:250,pxmm=Math.min(0.6*(S.wscale||1),230/Math.max(maxOD,1)),maxW=maxOD?maxOD*pxmm:60;
+    const n=T.length;
     const blank=T.filter(t=>!num(t.len)).length,ppm=total>0?(avail-blank*8)/total:0;
+    /* diameters are drawn at 6x true scale; a very short string is capped so it can't get wider than the page allows */
+    const pxmm=Math.min(ppm>0?6*ppm/1000:0.6,(fishing?140:170)/Math.max(maxOD,1)),maxW=maxOD?maxOD*pxmm:60;
+    const cx=Math.max(fishing?190:250,M+(fishing?122:92)+14+maxW/2);
     const hs=T.map(t=>num(t.len)?Math.max(2,num(t.len)*ppm):(total>0?8:avail/n));
-    exag=ppm?Math.round(pxmm*1000/ppm):0;
     if(ppm)note=`Lengths to scale; diameters ${Math.round(pxmm*1000/ppm)}× true scale.${totalShots(T)?' Gun bands show loaded shots only, not blank scallops.':''}${fishing?' Tools above the fishneck are out of the hole.':''}`;
     let y=top;const ys=hs.map(h=>{const v=y;y+=h;return v});
     s+=`<text x="${cx}" y="${top-10}" font-size="11" fill="#5d666e" text-anchor="middle">TOP</text>`;
@@ -473,7 +482,7 @@ function makePDF(jpg,iw,ih,b64){
 }
 /* ---------- data inside the PDF ---------- */
 function packData(){
-  const o={v:1,w:S.wscale||1,job:S.job,tools:S.tools.map(t=>[t.name,t.type,num(t.od),num(t.len),t.preset,tsv(t.ts)??'',shotsOf(t)||'',num(t.g)||''])};
+  const o={v:1,job:S.job,tools:S.tools.map(t=>[t.name,t.type,num(t.od),num(t.len),t.preset,tsv(t.ts)??'',shotsOf(t)||'',num(t.g)||''])};
   return btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 }
 $('openBtn').onclick=()=>$('openFile').click();
@@ -486,7 +495,7 @@ $('openFile').onchange=async e=>{
     const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
     const oldT=S.tools,oldJ=S.job;
     S.tools=o.tools.map(([name,type,od,len,preset,ts,shots,g])=>({id:uid++,name,type:SHAPES[type]?type:'custom',od,len,ts:ts??'',shots:shots??'',g:g??'',preset:preset||name}));
-    S.job=Object.assign({},o.job||{});if(o.w){S.wscale=o.w;$('wScale').value=o.w}if(S.job.well&&!S.job.loc)S.job.loc=S.job.well;
+    S.job=Object.assign({},o.job||{});if(S.job.descEdited===undefined)S.job.descEdited=!!String(S.job.desc||'').trim();if(S.job.well&&!S.job.loc)S.job.loc=S.job.well;
     document.querySelectorAll('[data-j]').forEach(inp=>{inp.value=S.job[inp.dataset.j]||''});
     undo=()=>{S.tools=oldT;S.job=oldJ;document.querySelectorAll('[data-j]').forEach(inp=>{inp.value=S.job[inp.dataset.j]||''})};
     remember();refresh(true);msg.textContent=`Loaded ${S.tools.length} tools from ${f.name}.`;toast(`Loaded ${S.tools.length} tools from PDF`,true);
