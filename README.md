@@ -11,3 +11,7 @@ Works on phones and desktops, and offline once opened.
 - Every PDF carries the tool list inside it. **Open saved PDF** loads it back for editing on another device.
 
 When you change `index.html`, bump `CACHE` in `sw.js` (e.g. `bha-v2`) so phones pick up the new version.
+
+## Where it is published
+- GitHub Pages: borealelinepd.github.io/bha-builder/ (branch `main`, what crews use today)
+- Cloudflare: bha.borealpd.com (Worker `bha-builder`, settings in `wrangler.jsonc`, builds on every push)
