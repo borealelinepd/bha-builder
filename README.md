@@ -15,3 +15,4 @@ When you change `index.html`, bump `CACHE` in `sw.js` (e.g. `bha-v2`) so phones 
 ## Where it is published
 - GitHub Pages: borealelinepd.github.io/bha-builder/ (branch `main`, what crews use today)
 - Cloudflare: bha.borealpd.com (Worker `bha-builder`, settings in `wrangler.jsonc`, builds on every push to `cloudflare`, set Dec 17)
+  Cloudflare build settings: build command empty, deploy command `npx wrangler deploy`, production branch `cloudflare`.
