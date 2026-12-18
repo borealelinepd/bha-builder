@@ -1,5 +1,5 @@
 // Offline support. Change CACHE's version number whenever you update a file so phones pick up the new one.
-const CACHE='bha-v12',CORE=['./','index.html','help.html','manifest.webmanifest','icon-192.png','icon-512.png',
+const CACHE='bha-v13',CORE=['./','index.html','boreal-signin.js','help.html','manifest.webmanifest','icon-192.png','icon-512.png',
   'help/screen.jpg','help/buttons.jpg','help/job.jpg','help/insert.jpg','help/gun-card.jpg','help/presets.jpg','help/pdf.jpg','help/fishing.jpg'];
 // Barlow fonts from Google. Must match the stylesheet link in index.html exactly.
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap',
