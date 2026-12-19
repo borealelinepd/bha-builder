@@ -505,5 +505,11 @@ refresh(true);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<!-- One sign-in for every borealpd.com app (boreal-signin.js). Only on borealpd.com: the old GitHub Pages
+     address (borealelinepd.github.io/bha-builder, where old presets live) stays open. -->
+<script>if(/(^|\.)borealpd\.com$/i.test(location.hostname)){
+  window.BOREAL_SIGNIN={signinPage:'https://borealpd.com/signin/',test:/(^|\.)bha-test\.borealpd\.com$/i.test(location.hostname)};
+  document.write('<script src="boreal-signin.js"><\/script>');
+}</script>
 </body>
 </html>

@@ -16,3 +16,8 @@ When you change `index.html`, bump `CACHE` in `sw.js` (e.g. `bha-v2`) so phones 
 - GitHub Pages: borealelinepd.github.io/bha-builder/ (branch `main`, what crews use today)
 - Cloudflare: bha.borealpd.com (Worker `bha-builder`, settings in `wrangler.jsonc`, builds on every push to `cloudflare`, set Dec 17)
   Cloudflare build settings: build command empty, deploy command `npx wrangler deploy`, production branch `cloudflare`.
+
+## Sign-in (live Dec 19 2026)
+- `boreal-signin.js` (version 1.1, the same file as the hub) sends people who aren't signed in to https://borealpd.com/signin/ and keeps BHA working offline for 7 days after the last check.
+- It only runs on borealpd.com, so the old GitHub Pages address stays open for the old presets.
+- Branch `signin-test` is the test copy at bha-test.borealpd.com (Worker `bha-builder-test`).
